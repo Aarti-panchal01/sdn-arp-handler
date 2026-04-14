@@ -2,7 +2,7 @@
 
 **ARP Handling in SDN Networks**  
 Author: Aarti Panchal | SRN: PES2UG24AM005  
-Course: SDN Mini Project — PES University
+Course:   CN Mini Project — PES University
 
 ---
 
