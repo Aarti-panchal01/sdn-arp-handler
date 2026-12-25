@@ -19,17 +19,29 @@ This project implements **intelligent ARP handling** using an SDN controller (Ry
 
 ---
 
+## The story
+
+**Why I built it.** My computer networks mini project. Normally a computer finds another by shouting to the whole network. Here a central controller already knows the answer and replies directly.
+
+**What I learned**
+
+- The split between the control plane, which decides, and the data plane, which moves packets
+- How flow rules let switches work without asking the controller each time
+
+**With more time**
+
+- Add automatic tests that measure how much broadcast traffic is saved
+- Expire old entries, and reject replies that lie about an address
+
+**Where it stands.** Finished. There's no screenshot because it needs Linux with Mininet and Ryu, and I haven't rerun it since April 2026.
+
 ## 🗂️ Project Structure
 
 ```
 sdn-arp-handler/
-├── controller/
-│   └── arp_handler.py      # Ryu SDN Controller — core ARP logic
-├── topology/
-│   └── topology.py         # Mininet topology (2 switches, 4 hosts)
-├── tests/
-│   └── test_arp.py         # Test guide & verification steps
-├── requirements.txt
+├── arp_handler.py          # Ryu SDN Controller — core ARP logic
+├── topology.py             # Mininet topology (2 switches, 4 hosts)
+├── test_arp.py             # Test guide & verification steps
 └── README.md
 ```
 
@@ -69,13 +81,13 @@ sudo apt-get install mininet
 ### Step 1 — Start the Ryu Controller
 Open **Terminal 1**:
 ```bash
-ryu-manager controller/arp_handler.py --verbose
+ryu-manager arp_handler.py --verbose
 ```
 
 ### Step 2 — Start the Mininet Topology
 Open **Terminal 2**:
 ```bash
-sudo python3 topology/topology.py
+sudo python3 topology.py
 ```
 
 ### Step 3 — Test
@@ -114,7 +126,7 @@ mininet> sh ovs-ofctl -O OpenFlow13 dump-flows s1
 
 ## 🧪 Test Scenarios
 
-See `tests/test_arp.py` for the full test guide, including:
+See `test_arp.py` for the full test guide, including:
 - Basic ping test
 - Cross-switch ARP resolution
 - tcpdump verification (no ARP flooding)
